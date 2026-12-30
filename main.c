@@ -3,6 +3,7 @@
 
 int main() {
     int choice;
+    int count;
     char note[200];
     char line[200];
     FILE *file;
@@ -39,8 +40,10 @@ int main() {
                 continue;
             }
             printf("\nYour notes:\n");
+            count = 1;
             while (fgets(line, 200, file) != NULL) {
-                printf("%s", line);
+                printf("%d. %s", count, line);
+                count++;
             }
             fclose(file);
         } else if (choice == 3) {
