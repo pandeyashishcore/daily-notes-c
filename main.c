@@ -23,6 +23,12 @@ int main() {
             printf("Write your note: ");
             fgets(note, 200, stdin);
 
+            // Do not save an empty note
+            if (note[0] == '\n') {
+                printf("Note is empty, nothing saved.\n");
+                continue;
+            }
+
             // Open notes.txt to add the note at the end
             file = fopen("notes.txt", "a");
             if (file == NULL) {
