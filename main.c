@@ -51,6 +51,10 @@ int main() {
                 printf("%d. %s", count, line);
                 count++;
             }
+            // The file can exist but still have no notes in it
+            if (count == 1) {
+                printf("No notes yet.\n");
+            }
             fclose(file);
         } else if (choice == 3) {
             printf("Goodbye!\n");
