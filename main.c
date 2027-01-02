@@ -15,7 +15,15 @@ int main() {
         printf("2. View notes\n");
         printf("3. Exit\n");
         printf("Enter your choice: ");
-        scanf("%d", &choice);
+
+        // If the user types a letter, scanf cannot read a number
+        if (scanf("%d", &choice) != 1) {
+            printf("Please enter 1, 2 or 3.\n");
+            while (getchar() != '\n') {
+                // Clear the wrong input
+            }
+            continue;
+        }
         getchar(); // Clear the Enter key left by scanf
 
         if (choice == 1) {
